@@ -1,3 +1,5 @@
+<php>
+
 <!DOCTYPE html>
 <!-- Déclare un document HTML5 -->
 <html lang="fr">
@@ -5,14 +7,21 @@
 <head>
     <!-- Encodage des caractères : permet d'afficher les accents -->
     <meta charset="UTF-8">
+
+
     <!-- Adapte la page à la largeur des téléphones -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
     <!-- Titre affiché dans l'onglet du navigateur -->
     <title>Sands Tech – Services numériques et informatiques</title>
+
     <!-- Description montrée par Google sous le titre -->
     <meta name="description" content="Création de sites web, maintenance, conseil et installation de systèmes d'exploitation.">
+
     <!-- Styles communs (couleurs, boutons, messages) -->
     <link rel="stylesheet" href="../shared/css/base.css">
+
     <!-- Styles propres au site client -->
     <link rel="stylesheet" href="css/client.css">
     <link rel="stylesheet" href="css/style.cs">
@@ -51,9 +60,14 @@
         <!-- Diapositive 1 (la classe "diapo--active" la rend visible) -->
         <article class="diapo diapo--active">
             <div class="diapo__contenu">
-                
+
+
+               
+
                 <!-- Grand titre -->
-                <p class="diapo__titre">Vos besoins numériques entre de bonnes mains</p>
+                <p class="diapo__titre">Vos besoins numériques entre de bonnes mains
+                    
+                </p>
                 <!-- Petit texte -->
                 <p class="diapo__texte">Nous vous accompagnons dans vos projets en mettant vos différentes idées sur pied.</p>
                 <!-- Les deux boutons -->
@@ -339,10 +353,7 @@
             </div>
         </div>
     </div>
-    <!-- Petit lien discret vers l'espace administrateur -->
-    <p class="pied__admin"><a href="../admin/connexion.php">Espace administrateur</a></p>
-</footer>
-
+   
 <!-- Simulation du backend (à remplacer plus tard par de vrais appels au serveur) -->
 <script src="../shared/js/api.js"></script>
 <!-- Comportements du site client ; "defer" = chargé après la page -->
@@ -350,3 +361,5 @@
 <script src="js/carrousel.js"></script>
 </body>
 </html>
+
+</php>

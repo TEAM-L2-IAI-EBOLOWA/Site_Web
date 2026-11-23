@@ -59,10 +59,7 @@
                     <label for="nom">Nom complet</label>
                     <input type="text" id="nom" name="nom" maxlength="100" autocomplete="name" required>
                 </div>
-                <div class="champ-admin">
-                    <label for="matricule">Matricule</label>
-                    <input type="text" id="matricule" name="matricule" maxlength="20" autocomplete="username" required>
-                </div>
+               
             </div>
             <!-- Deuxième ligne : mot de passe et confirmation côte à côte -->
             <div class="champ-admin__ligne">
@@ -75,11 +72,7 @@
                     <input type="password" id="confirmation" name="confirmation" autocomplete="new-password" required>
                 </div>
             </div>
-            <!-- Code d'invitation : évite que n'importe qui devienne administrateur -->
-            <div class="champ-admin">
-                <label for="code">Code d'invitation</label>
-                <input type="text" id="code" name="code" autocomplete="off" required>
-            </div>
+           
             <!-- Bouton d'envoi -->
             <button class="bouton bouton--vert bouton--connexion" type="submit" id="bouton-inscription">Créer mon compte</button>
         </form>
