@@ -1,0 +1,136 @@
+/* =====================================================================
+   base.css : styles communs au côté client ET au côté administrateur
+   (couleurs, réglages de base, boutons, messages).
+   Les couleurs viennent des maquettes validées par le client.
+   ===================================================================== */
+
+/* ---------- 1. Variables : les couleurs et réglages réutilisés partout ---------- */
+:root {
+    --vert: #1a9216;          /* vert principal (cartes, boutons, titres) */
+    --vert-clair: #6ab773;    /* vert clair (bandeau devis) */
+    --vert-menu: #3fa43c;     /* vert un peu plus clair (lien actif du menu admin) */
+    --champ: #b6dcb3;         /* vert très clair (champs du formulaire client) */
+    --olive: #4b4f3e;         /* olive foncé (bouton d'envoi, pied de page) */
+    --fond: #f3f3f3;          /* gris clair du fond du site client */
+    --beige: #f3efe6;         /* beige du fond de l'administration */
+    --champ-admin: #dbd2c1;   /* beige foncé des champs de connexion */
+    --texte: #000000;         /* couleur du texte */
+    --gris: #8a8a8a;          /* gris des titres de colonnes et des bordures fines */
+    --blanc: #ffffff;         /* blanc */
+    --bordure: #bdbdbd;       /* gris des bordures */
+    --rouge: #c62828;         /* rouge des erreurs */
+    --rayon: 22px;            /* arrondi des grandes cartes */
+}
+
+/* ---------- 2. Réglages de base ---------- */
+* {
+    box-sizing: border-box;   /* la largeur d'un élément inclut ses marges internes et sa bordure */
+}
+
+html {
+    scroll-behavior: smooth;  /* les liens ancrés (#services...) font défiler en douceur */
+}
+
+/* Si la personne a demandé moins d'animations dans son système, on les coupe. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* défilement immédiat, sans animation */
+    }
+}
+
+body {
+    margin: 0;                                    /* supprime la marge par défaut du navigateur */
+    font-family: "Times New Roman", Times, serif; /* police de la maquette */
+    font-size: 1.125rem;                          /* taille du texte (18 px) */
+    line-height: 1.5;                             /* hauteur des lignes */
+    color: var(--texte);                          /* couleur du texte */
+}
+
+img {
+    max-width: 100%;          /* une image ne dépasse jamais son conteneur */
+    display: block;           /* supprime l'espace vide sous les images */
+}
+
+a {
+    color: inherit;           /* les liens prennent la couleur du texte autour */
+}
+
+h1, h2, h3, p, ul {
+    margin: 0;                /* on retire les marges par défaut pour tout gérer nous-mêmes */
+}
+
+ul {
+    padding: 0;               /* retire le retrait par défaut des listes */
+    list-style: none;         /* retire les puces */
+}
+
+/* Contour bien visible quand on navigue au clavier (accessibilité). */
+:focus-visible {
+    outline: 3px solid #1a73e8; /* contour bleu */
+    outline-offset: 3px;        /* petit espace entre l'élément et le contour */
+}
+
+/* ---------- 3. Boutons ---------- */
+.bouton {
+    display: inline-block;         /* permet de donner des marges et une taille */
+    padding: 0.55rem 1.5rem;       /* espace intérieur : haut/bas puis gauche/droite */
+    border: 2px solid transparent; /* bordure invisible (visible pour certains boutons) */
+    border-radius: 999px;          /* bords totalement arrondis (forme de pilule) */
+    font-family: inherit;          /* même police que le reste */
+    font-size: 1rem;               /* taille du texte */
+    font-weight: bold;             /* texte en gras */
+    text-decoration: none;         /* pas de soulignement */
+    cursor: pointer;               /* curseur en main */
+    transition: filter 0.2s;       /* petit effet doux au survol */
+}
+
+.bouton:hover {
+    filter: brightness(1.12);      /* éclaircit légèrement au survol */
+}
+
+.bouton--vert {
+    background: var(--vert);       /* fond vert */
+    color: var(--blanc);           /* texte blanc */
+}
+
+.bouton--blanc {
+    background: var(--blanc);      /* fond blanc */
+    color: var(--texte);           /* texte noir */
+}
+
+.bouton--olive {
+    background: var(--olive);      /* fond olive foncé */
+    color: var(--blanc);           /* texte blanc */
+}
+
+.bouton--contour {
+    background: transparent;       /* pas de fond */
+    color: var(--blanc);           /* texte blanc */
+    border-color: var(--blanc);    /* contour blanc */
+}
+
+.bouton--large {
+    display: block;                /* le bouton prend toute la largeur... */
+    width: min(100%, 340px);       /* ...jusqu'à 340 px maximum */
+    margin: 1.5rem auto 0;         /* centré, avec de l'espace au-dessus */
+    padding: 0.8rem 1.5rem;        /* plus haut qu'un bouton normal */
+    font-size: 1.15rem;            /* texte un peu plus grand */
+}
+
+/* ---------- 4. Messages (succès / erreur) ---------- */
+.alerte {
+    margin: 0.8rem 0;              /* espace autour du message */
+    padding: 0.7rem 1rem;          /* espace intérieur */
+    border-radius: 10px;           /* coins arrondis */
+    font-size: 1rem;               /* taille du texte */
+}
+
+.alerte--succes {
+    background: #d9f0d6;           /* fond vert clair */
+    border: 1px solid var(--vert); /* bordure verte */
+}
+
+.alerte--erreur {
+    background: #fde3e1;           /* fond rose clair */
+    border: 1px solid var(--rouge); /* bordure rouge */
+}

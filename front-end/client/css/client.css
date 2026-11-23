@@ -1,0 +1,649 @@
+/* =====================================================================
+   client.css : mise en forme du site vitrine (côté client).
+   Les couleurs, les boutons et les messages sont dans ../shared/css/base.css
+   (chargé avant ce fichier). Ici : menu, carrousel, sections, formulaire, pied de page.
+   ===================================================================== */
+
+/* ---------- 1. Réglages propres au site client ---------- */
+:root {
+    --largeur: 1180px;        /* largeur maximale du contenu */
+}
+
+body {
+    background: var(--fond);  /* fond gris clair du site client */
+}
+
+/* ---------- 2. Ancres ---------- */
+/* Quand on arrive par un lien ancré, on laisse de la place en haut pour que le menu fixe ne cache pas le titre. */
+section[id],
+footer[id] {
+    scroll-margin-top: 90px;  /* décalage appliqué quand on arrive par un lien ancré */
+}
+
+/* ---------- 3. Menu fixe en haut ---------- */
+.entete {
+    position: fixed;              /* reste collé en haut pendant le défilement */
+    top: 14px;                    /* petit espace au-dessus */
+    left: 0;                      /* aligné à gauche de l'écran */
+    right: 0;                     /* aligné à droite de l'écran */
+    z-index: 50;                  /* passe au-dessus du reste */
+    padding: 0 1rem;              /* marge sur les côtés */
+}
+
+.menu {
+    position: relative;           /* sert de repère au menu déroulant du téléphone */
+    display: flex;                /* logo et liens sur une même ligne */
+    align-items: center;          /* centrés verticalement */
+    justify-content: space-between; /* logo à gauche, liens à droite */
+    max-width: var(--largeur);    /* limite la largeur sur grand écran */
+    margin: 0 auto;               /* centre la barre */
+    padding: 0.55rem 1.4rem;      /* espace intérieur */
+    background: var(--blanc);     /* barre blanche */
+    border-radius: 999px;         /* forme de pilule */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); /* ombre douce */
+}
+
+.menu__logo {
+    font-size: 1.25rem;           /* logo un peu plus grand */
+    font-weight: bold;            /* en gras */
+    text-decoration: none;        /* sans soulignement */
+}
+
+.menu__liens {
+    display: flex;                /* liens sur une ligne */
+    gap: 1.6rem;                  /* espace entre les liens */
+}
+
+.menu__liens a {
+    text-decoration: none;        /* sans soulignement */
+    padding: 0.2rem 0;            /* petit espace pour le trait du lien actif */
+    border-bottom: 2px solid transparent; /* trait invisible par défaut */
+}
+
+.menu__liens a:hover {
+    color: var(--vert);           /* vert au survol */
+}
+
+.menu__liens a.actif {
+    color: var(--vert);           /* le lien de la section affichée est vert... */
+    font-weight: bold;            /* ...et en gras */
+    border-bottom-color: var(--vert); /* ...avec un trait dessous */
+}
+
+.menu__burger {
+    display: none;                /* caché sur ordinateur (visible sur téléphone, voir plus bas) */
+    padding: 0.4rem;              /* zone de clic confortable */
+    background: none;             /* pas de fond */
+    border: 0;                    /* pas de bordure */
+    cursor: pointer;              /* curseur en main */
+}
+
+.menu__burger span {
+    display: block;               /* chaque trait sur sa ligne */
+    width: 24px;                  /* longueur du trait */
+    height: 3px;                  /* épaisseur du trait */
+    margin: 4px 0;                /* espace entre les traits */
+    background: var(--texte);     /* trait noir */
+    border-radius: 2px;           /* bouts arrondis */
+}
+
+/* ---------- 4. Carrousel de l'accueil ---------- */
+.hero {
+    background: #1b1b1b;          /* fond sombre derrière le carrousel */
+}
+
+.carrousel {
+    position: relative;           /* repère pour les flèches et les points */
+    min-height: 560px;            /* hauteur minimale du carrousel */
+    height: 72vh;                 /* ou 72 % de la hauteur de l'écran */
+    max-height: 760px;            /* mais jamais plus de 760 px */
+    overflow: hidden;             /* cache ce qui dépasse */
+    color: var(--blanc);          /* texte blanc */
+}
+
+.diapo {
+    position: absolute;           /* les diapositives sont superposées */
+    inset: 0;                     /* elles remplissent tout le carrousel */
+    display: flex;                /* pour centrer le contenu verticalement */
+    align-items: center;          /* centré verticalement */
+    padding: 6rem 5rem 3rem;      /* espace intérieur (le haut laisse la place au menu) */
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35)),
+        linear-gradient(135deg, #111, #4a4a4a); /* voile sombre + dégradé (pour ajouter une photo, voir la note plus bas) */
+    opacity: 0;                   /* invisible par défaut */
+    visibility: hidden;           /* et non cliquable */
+    transition: opacity 0.6s;     /* fondu entre deux diapositives */
+}
+
+.diapo:nth-child(2) {
+    background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35)),
+        linear-gradient(135deg, #0f2a14, #3a4a3a); /* fond de la 2e diapositive */
+}
+
+.diapo:nth-child(3) {
+    background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35)),
+        linear-gradient(135deg, #1d1d2b, #4a4a5a); /* fond de la 3e diapositive */
+}
+
+/* POUR AJOUTER UNE PHOTO DERRIÈRE UNE DIAPOSITIVE : copier l'image dans ../shared/images/ puis, dans la règle
+   de la diapositive, ajouter une ligne de ce type juste avant le dégradé final :
+   url("../../shared/images/ma-photo.jpg") center / cover no-repeat, */
+
+.diapo--active {
+    opacity: 1;                   /* la diapositive active est visible */
+    visibility: visible;          /* et cliquable */
+}
+
+.diapo__contenu {
+    max-width: 640px;             /* limite la largeur du texte */
+}
+
+.diapo__titre {
+    font-size: clamp(2.2rem, 5vw, 4.2rem); /* grand titre qui s'adapte à l'écran */
+    font-weight: bold;            /* en gras */
+    line-height: 1.12;            /* lignes serrées */
+}
+
+.diapo__texte {
+    margin-top: 1.4rem;           /* espace au-dessus */
+    max-width: 30em;              /* limite la largeur du paragraphe */
+    font-size: 1.15rem;           /* texte un peu plus grand */
+}
+
+.diapo__boutons {
+    display: flex;                /* boutons côte à côte */
+    flex-wrap: wrap;              /* à la ligne si l'écran est étroit */
+    gap: 0.9rem;                  /* espace entre les boutons */
+    margin-top: 1.4rem;           /* espace au-dessus */
+}
+
+.carrousel__fleche {
+    position: absolute;           /* positionnée dans le carrousel */
+    top: 50%;                     /* à mi-hauteur */
+    z-index: 5;                   /* au-dessus des diapositives */
+    width: 40px;                  /* largeur du rond */
+    height: 40px;                 /* hauteur du rond */
+    margin-top: -20px;            /* recentre le rond verticalement */
+    background: rgba(255, 255, 255, 0.92); /* rond blanc */
+    border: 0;                    /* sans bordure */
+    border-radius: 50%;           /* parfaitement rond */
+    font-size: 1rem;              /* taille de la flèche */
+    cursor: pointer;              /* curseur en main */
+}
+
+.carrousel__fleche--gauche {
+    left: 14px;                   /* à gauche */
+}
+
+.carrousel__fleche--droite {
+    right: 14px;                  /* à droite */
+}
+
+.carrousel__points {
+    position: absolute;           /* positionnés dans le carrousel */
+    bottom: 22px;                 /* en bas */
+    left: 50%;                    /* au milieu... */
+    z-index: 5;                   /* au-dessus des diapositives */
+    display: flex;                /* points côte à côte */
+    gap: 1rem;                    /* espace entre les points */
+    transform: translateX(-50%);  /* ...vraiment centrés */
+}
+
+.point {
+    width: 22px;                  /* largeur du point */
+    height: 22px;                 /* hauteur du point */
+    padding: 0;                   /* sans marge intérieure */
+    background: #8d8d8d;          /* gris pour les points inactifs */
+    border: 0;                    /* sans bordure */
+    border-radius: 50%;           /* ronds */
+    cursor: pointer;              /* curseur en main */
+}
+
+.point--actif {
+    background: #f1ece6;          /* le point actif est clair */
+}
+
+/* ---------- 5. Sections ---------- */
+.section {
+    max-width: var(--largeur);    /* limite la largeur du contenu */
+    margin: 0 auto;               /* centre la section */
+    padding: 3.5rem 1.2rem;       /* espace intérieur */
+}
+
+.section__titre {
+    margin-bottom: 2rem;          /* espace sous le titre */
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem); /* taille adaptative */
+    font-weight: bold;            /* en gras */
+}
+
+/* ---------- 6. Services ---------- */
+.service {
+    display: flex;                /* carte et image côte à côte */
+    align-items: center;          /* centrées verticalement */
+    margin-bottom: 2.4rem;        /* espace entre deux services */
+}
+
+.service--inverse {
+    flex-direction: row-reverse;  /* inverse l'ordre : image à gauche, carte à droite */
+}
+
+.service__carte {
+    flex: 0 0 38%;                /* la carte prend 38 % de la largeur */
+    z-index: 1;                   /* passe au-dessus de l'image si elles se touchent */
+    display: flex;                /* organise le contenu en colonne */
+    flex-direction: column;       /* éléments l'un sous l'autre */
+    gap: 1.6rem;                  /* espace entre titre, texte et étiquettes */
+    min-height: 270px;            /* hauteur minimale */
+    padding: 1.6rem 1.5rem;       /* espace intérieur */
+    border-radius: var(--rayon);  /* coins arrondis */
+}
+
+.service__carte h3 {
+    font-size: 1.7rem;            /* taille du titre */
+    line-height: 1.2;             /* lignes serrées */
+}
+
+.service__carte p {
+    font-style: italic;           /* description en italique */
+    font-size: 1rem;              /* taille du texte */
+}
+
+.service__carte--vert {
+    background: var(--vert);      /* carte verte */
+    color: var(--blanc);          /* texte blanc */
+}
+
+.service__carte--blanc {
+    background: var(--blanc);     /* carte blanche */
+    border: 1px solid var(--bordure); /* fine bordure grise */
+}
+
+.etiquettes {
+    display: flex;                /* étiquettes côte à côte */
+    flex-wrap: wrap;              /* à la ligne si besoin */
+    gap: 0.5rem;                  /* espace entre les étiquettes */
+    margin-top: auto;             /* poussées en bas de la carte */
+}
+
+.etiquettes li {
+    padding: 0.15rem 1.2rem;      /* espace intérieur */
+    border: 1px solid var(--blanc); /* contour blanc */
+    border-radius: 999px;         /* forme de pilule */
+    font-size: 1rem;              /* taille du texte */
+}
+
+.service__media {
+    flex: 1;                      /* l'image prend toute la place restante */
+    min-width: 0;                 /* évite de dépasser l'écran */
+}
+
+.service__media img {
+    width: 100%;                  /* l'image remplit sa zone */
+    height: 250px;                /* hauteur fixe pour aligner les services */
+    object-fit: cover;            /* l'image est recadrée sans déformation */
+}
+
+.service:first-of-type .service__media img {
+    object-fit: contain;          /* l'illustration du 1er service n'est pas recadrée */
+    background: var(--blanc);     /* fond blanc derrière l'illustration */
+}
+
+.service__media--pile {
+    display: flex;                /* images empilées en colonne */
+    flex-direction: column;       /* l'une sous l'autre */
+    align-items: flex-end;        /* alignées à droite, contre la carte */
+    flex: 0 1 340px;              /* zone étroite (340 px maximum), comme dans la maquette */
+    margin-left: auto;            /* poussée contre la carte */
+}
+
+.service__media--pile img {
+    height: auto;                 /* hauteur automatique : proportions d'origine */
+    object-fit: initial;          /* pas de recadrage */
+}
+
+.service__media--pile img:nth-child(1) {
+    width: 70%;                   /* bannière Windows */
+}
+
+.service__media--pile img:nth-child(2) {
+    width: 80%;                   /* bannière Ubuntu */
+}
+
+.service__media--pile img:nth-child(3) {
+    width: 100%;                  /* bannière Linux */
+}
+
+/* ---------- 7. Bandeau "Un devis sous 48 heures" ---------- */
+.bandeau {
+    padding: 1.5rem 1.2rem;       /* espace autour du bandeau */
+}
+
+.bandeau__boite {
+    display: flex;                /* texte à gauche, bouton à droite */
+    align-items: center;          /* centrés verticalement */
+    justify-content: space-between; /* écartés aux extrémités */
+    flex-wrap: wrap;              /* passent à la ligne si l'écran est étroit */
+    gap: 1rem;                    /* espace entre les éléments */
+    max-width: 780px;             /* largeur maximale */
+    margin: 0 auto;               /* centré */
+    padding: 1.3rem 2rem;         /* espace intérieur */
+    background: var(--vert-clair); /* fond vert clair */
+    border-radius: 28px;          /* coins arrondis */
+    color: var(--blanc);          /* texte blanc */
+}
+
+.bandeau__boite h2 {
+    font-size: 1.5rem;            /* taille du titre */
+}
+
+.bandeau__boite p {
+    font-style: italic;           /* texte en italique */
+}
+
+/* ---------- 8. Équipe ---------- */
+.equipe__texte {
+    margin-bottom: 1.2rem;        /* espace sous chaque paragraphe */
+    font-size: 1.05rem;           /* texte un peu plus petit */
+}
+
+.equipe__grille {
+    display: grid;                /* grille */
+    grid-template-columns: repeat(4, 1fr); /* 4 colonnes de même largeur */
+    gap: 1.4rem;                  /* espace entre les cartes */
+    margin: 1.8rem 0;             /* espace au-dessus et en dessous */
+}
+
+.membre {
+    padding: 0.5rem 0.5rem 0.8rem; /* espace intérieur */
+    background: var(--blanc);     /* carte blanche */
+    border: 1px solid var(--bordure); /* fine bordure grise */
+    border-radius: 24px;          /* coins arrondis */
+}
+
+.membre img {
+    width: 100%;                  /* la photo remplit la carte */
+    aspect-ratio: 3 / 2;          /* forme rectangulaire constante */
+    object-fit: cover;            /* photo recadrée sans déformation */
+    border-radius: 18px;          /* coins de la photo arrondis */
+}
+
+.membre h3 {
+    margin: 0.4rem 0.4rem 0;      /* espace autour du nom */
+    font-size: 1.25rem;           /* taille du nom */
+    line-height: 1.2;             /* lignes serrées */
+}
+
+.membre p {
+    margin: 0 0.4rem;             /* espace sur les côtés */
+    font-style: italic;           /* poste en italique */
+    font-size: 0.95rem;           /* taille du poste */
+}
+
+/* ---------- 9. Contact et formulaire ---------- */
+.contact {
+    display: grid;                /* grille à deux colonnes */
+    grid-template-columns: 0.85fr 1.15fr; /* panneau vert un peu plus étroit que le formulaire */
+    gap: 1.2rem;                  /* espace entre les deux blocs */
+}
+
+.contact__panneau {
+    padding: 1.6rem 1.6rem 2rem;  /* espace intérieur */
+    background: var(--vert);      /* fond vert */
+    border-radius: var(--rayon);  /* coins arrondis */
+    color: var(--blanc);          /* texte blanc */
+}
+
+.contact__panneau h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem); /* grand titre */
+    line-height: 1.15;            /* lignes serrées */
+}
+
+.contact__intro {
+    margin: 1rem 0 1.8rem;        /* espaces autour du texte */
+    font-style: italic;           /* en italique */
+}
+
+.contact__panneau ul li {
+    position: relative;           /* repère pour la puce */
+    margin-bottom: 1.2rem;        /* espace entre les lignes */
+    padding-left: 1.8rem;         /* place pour la puce */
+}
+
+.contact__panneau ul li::before {
+    content: "";                  /* crée une puce avec du CSS */
+    position: absolute;           /* positionnée dans la ligne */
+    left: 0;                      /* à gauche */
+    top: 0.55em;                  /* alignée avec le texte */
+    width: 10px;                  /* largeur de la puce */
+    height: 10px;                 /* hauteur de la puce */
+    background: var(--blanc);     /* puce blanche */
+    border-radius: 50%;           /* ronde */
+}
+
+.contact__carte {
+    padding: 1.4rem 2rem 2rem;    /* espace intérieur */
+    background: var(--blanc);     /* carte blanche */
+    border: 1px solid var(--bordure); /* fine bordure grise */
+    border-radius: var(--rayon);  /* coins arrondis */
+}
+
+.contact__carte h2 {
+    margin-bottom: 1rem;          /* espace sous le titre */
+    font-size: 1.7rem;            /* taille du titre */
+}
+
+.formulaire__ligne {
+    display: grid;                /* grille pour mettre deux champs côte à côte */
+    grid-template-columns: 1fr 1fr; /* deux colonnes égales */
+    gap: 1.2rem;                  /* espace entre les champs */
+}
+
+.champ {
+    margin-bottom: 1rem;          /* espace sous chaque champ */
+}
+
+.champ label {
+    display: block;               /* le label est au-dessus du champ */
+    margin-bottom: 0.3rem;        /* petit espace sous le label */
+    font-size: 0.95rem;           /* taille du texte */
+    font-weight: bold;            /* en gras */
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;                  /* le champ remplit sa colonne */
+    padding: 0.7rem 0.9rem;       /* espace intérieur */
+    background: var(--champ);     /* fond vert très clair (maquette) */
+    border: 2px solid transparent; /* bordure invisible (rouge en cas d'erreur) */
+    border-radius: 10px;          /* coins arrondis */
+    font-family: inherit;         /* même police que le site */
+    font-size: 1rem;              /* taille du texte saisi */
+    color: var(--texte);          /* couleur du texte saisi */
+}
+
+.champ textarea {
+    resize: vertical;             /* on peut agrandir le champ vers le bas seulement */
+}
+
+.champ textarea::placeholder {
+    font-style: italic;           /* exemple de texte en italique */
+    color: #4d6b4a;               /* gris-vert */
+}
+
+.champ--erreur input,
+.champ--erreur select,
+.champ--erreur textarea {
+    border-color: #c62828;        /* bordure rouge quand le champ est invalide */
+}
+
+.champ__erreur {
+    display: block;               /* sur sa propre ligne */
+    min-height: 1.2em;            /* garde la place pour éviter les sauts de page */
+    font-size: 0.9rem;            /* petit texte */
+    color: #c62828;               /* rouge */
+}
+
+/* ---------- 10. Pied de page ---------- */
+.pied {
+    padding: 2rem 1.2rem 1rem;    /* espace intérieur */
+    background: var(--olive);     /* fond olive foncé */
+    color: var(--blanc);          /* texte blanc */
+    text-align: center;           /* texte centré */
+}
+
+.pied__colonnes {
+    display: grid;                /* deux colonnes */
+    grid-template-columns: 1fr 1fr; /* de largeur égale */
+    max-width: var(--largeur);    /* largeur maximale */
+    margin: 0 auto;               /* centré */
+}
+
+.pied__colonne {
+    padding: 0.5rem 1rem 1rem;    /* espace intérieur */
+}
+
+.pied__colonne:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.35); /* trait de séparation entre les deux colonnes */
+}
+
+.pied h2 {
+    margin-bottom: 1rem;          /* espace sous le titre */
+    font-size: 1.8rem;            /* taille du titre */
+    text-decoration: underline;   /* titre souligné comme dans la maquette */
+}
+
+.pied p {
+    margin-bottom: 0.4rem;        /* espace entre les lignes */
+    font-weight: bold;            /* en gras */
+}
+
+.pied a {
+    text-decoration: none;        /* liens sans soulignement */
+}
+
+.pied__drapeaux,
+.pied__logos {
+    display: flex;                /* images côte à côte */
+    flex-wrap: wrap;              /* à la ligne si besoin */
+    justify-content: center;      /* centrées */
+    gap: 0.9rem;                  /* espace entre les images */
+    margin-bottom: 1rem;          /* espace en dessous */
+}
+
+.pied__drapeaux img {
+    height: 36px;                 /* hauteur des drapeaux */
+    width: auto;                  /* largeur proportionnelle */
+}
+
+.pied__logos img {
+    width: 42px;                  /* taille des logos partenaires */
+    height: 42px;                 /* idem */
+    object-fit: cover;            /* logos recadrés sans déformation */
+    border-radius: 50%;           /* logos ronds */
+}
+
+.pied__reseaux {
+    display: flex;                /* icônes côte à côte */
+    justify-content: center;      /* centrées */
+    gap: 1.4rem;                  /* espace entre les icônes */
+    margin-top: 1.2rem;           /* espace au-dessus */
+}
+
+.pied__reseaux img {
+    width: 48px;                  /* taille des icônes */
+    height: 48px;                 /* idem */
+    border-radius: 12px;          /* coins arrondis */
+}
+
+.pied__admin {
+    margin-top: 1rem;             /* espace au-dessus */
+    font-size: 0.85rem;           /* petit texte */
+    opacity: 0.7;                 /* un peu transparent : lien discret */
+}
+
+/* ---------- 11. Tablettes et téléphones ---------- */
+@media (max-width: 960px) {
+    .equipe__grille {
+        grid-template-columns: repeat(2, 1fr); /* 2 colonnes au lieu de 4 */
+    }
+
+    .contact {
+        grid-template-columns: 1fr;            /* panneau et formulaire l'un sous l'autre */
+    }
+
+    .service,
+    .service--inverse {
+        flex-direction: column;                /* carte au-dessus, image en dessous */
+        align-items: stretch;                  /* éléments sur toute la largeur */
+    }
+
+    .service__carte {
+        flex: none;                            /* la carte reprend sa taille normale */
+        min-height: 0;                         /* plus de hauteur minimale */
+    }
+
+    .service__media--pile {
+        align-items: stretch;                  /* bannières sur toute la largeur */
+        flex: none;                            /* annule la largeur fixe de 340 px */
+        margin-left: 0;                        /* plus de décalage */
+    }
+
+    .service__media--pile img {
+        width: 100% !important;                /* annule les largeurs différentes */
+    }
+
+    .diapo {
+        padding: 6rem 3.2rem 4rem;             /* moins d'espace sur les côtés */
+    }
+}
+
+@media (max-width: 720px) {
+    .menu__burger {
+        display: block;                        /* affiche le bouton burger */
+    }
+
+    .menu__liens {
+        display: none;                         /* cache les liens (on les ouvre avec le burger) */
+        position: absolute;                    /* ils s'affichent sous la barre */
+        top: calc(100% + 8px);                 /* juste en dessous */
+        left: 0;                               /* alignés à gauche */
+        right: 0;                              /* et à droite */
+        flex-direction: column;                /* l'un sous l'autre */
+        gap: 0.6rem;                           /* espace entre les liens */
+        padding: 1rem 1.4rem;                  /* espace intérieur */
+        background: var(--blanc);              /* fond blanc */
+        border-radius: 22px;                   /* coins arrondis */
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); /* ombre douce */
+    }
+
+    .menu__liens.ouvert {
+        display: flex;                         /* le JavaScript ajoute "ouvert" pour afficher le menu */
+    }
+
+    .pied__colonnes,
+    .formulaire__ligne {
+        grid-template-columns: 1fr;            /* tout sur une seule colonne */
+    }
+
+    .pied__colonne:first-child {
+        border-right: 0;                       /* plus de trait vertical */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35); /* trait horizontal à la place */
+    }
+
+    .diapo {
+        padding: 6rem 1.4rem 4rem;             /* encore moins d'espace sur les côtés */
+    }
+
+    .carrousel__fleche {
+        display: none;                         /* flèches cachées : les points suffisent sur téléphone */
+    }
+}
+
+@media (max-width: 480px) {
+    .equipe__grille {
+        grid-template-columns: 1fr;            /* une carte par ligne sur petit téléphone */
+    }
+}

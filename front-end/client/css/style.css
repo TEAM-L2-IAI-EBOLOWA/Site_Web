@@ -1,0 +1,185 @@
+/* ==========================================================
+   style.css - Site vitrine
+   Sommaire : 1. Variables  2. Base  3. En-tête  4. Accueil
+              (carrousel)  5. Sections  6. Boutons  7. Pied de page
+              8. Responsive
+   ========================================================== */
+
+/* ---------- 1. Variables (modifie les couleurs ici) ---------- */
+:root {
+  --vert: #1e8e5a;          /* couleur principale */
+  --vert-fonce: #0e2a1f;    /* fond sombre, en-tête, pied de page */
+  --vert-clair: #eaf5ee;    /* fond des sections claires */
+  --texte: #15231c;         /* texte principal */
+  --texte-doux: #4a5b52;    /* texte secondaire */
+  --blanc: #ffffff;
+  --rayon: 10px;            /* arrondi des cartes et boutons */
+  --largeur: 1100px;        /* largeur maximale du contenu */
+}
+
+/* ---------- 2. Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }   /* remise à zéro */
+
+html { scroll-behavior: smooth; }                      /* défilement fluide vers les ancres */
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--texte);
+  background: var(--blanc);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }               /* images responsives */
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+
+/* contour visible pour la navigation au clavier */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. En-tête / navigation ---------- */
+.header {
+  position: fixed;               /* reste en haut pendant le défilement */
+  top: 0; left: 0; right: 0;
+  z-index: 100;                  /* au-dessus du carrousel */
+  background: rgba(14, 42, 31, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.nav {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo { color: var(--blanc); font-weight: 700; font-size: 1.2rem; }
+
+.nav-liens { display: flex; gap: 1.6rem; }
+.nav-liens a { color: #d7e6dd; transition: color .2s; }
+.nav-liens a:hover,
+.nav-liens a.actif { color: var(--blanc); }            /* lien de la page courante */
+
+/* ---------- 4. Accueil + carrousel d'images de fond ---------- */
+.hero {
+  position: relative;
+  height: 100vh;                 /* plein écran */
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--vert-fonce); /* couleur affichée avant le chargement des images */
+}
+
+.slide {
+  position: absolute;
+  inset: 0;                      /* couvre toute la zone */
+  background-size: cover;        /* l'image remplit l'espace */
+  background-position: center;
+  opacity: 0;                    /* cachée par défaut */
+  transition: opacity 1.2s ease-in-out;   /* fondu entre les images */
+}
+.slide.active { opacity: 1; }    /* seule la slide active est visible */
+
+/* voile sombre pour que le texte reste lisible */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14,42,31,.55), rgba(14,42,31,.35));
+  z-index: 1;
+}
+
+.hero-contenu {
+  position: relative;
+  z-index: 2;                    /* au-dessus du voile */
+  height: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       /* centré verticalement */
+  align-items: flex-start;
+  color: var(--blanc);
+}
+.hero-contenu h1 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 16ch; }
+.hero-contenu p { margin: 1rem 0 1.8rem; max-width: 52ch; font-size: 1.1rem; color: #e4efe8; }
+
+/* ---------- 5. Sections ---------- */
+.section { padding: 4.5rem 1.2rem; }
+.section.claire { background: var(--vert-clair); }
+.conteneur { max-width: var(--largeur); margin: 0 auto; }
+.section p.intro { color: var(--texte-doux); max-width: 60ch; margin-bottom: 2rem; }
+
+/* grille de services */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));  /* s'adapte à la largeur */
+  gap: 1.4rem;
+}
+.carte {
+  background: var(--blanc);
+  border: 1px solid #dbe8e0;
+  border-radius: var(--rayon);
+  padding: 1.6rem;
+}
+.carte h3 { margin-bottom: .5rem; color: var(--vert-fonce); }
+.carte p { color: var(--texte-doux); }
+
+/* formulaires (contact, connexion, inscription) */
+.formulaire { display: grid; gap: 1rem; max-width: 460px; }
+.formulaire label { font-weight: 600; font-size: .95rem; }
+.formulaire input,
+.formulaire textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  border: 1px solid #b9cfc2;
+  border-radius: var(--rayon);
+  font: inherit;
+}
+.formulaire input:focus,
+.formulaire textarea:focus { border-color: var(--vert); }
+
+/* ---------- 6. Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: .8rem 1.6rem;
+  background: var(--vert);
+  color: var(--blanc);
+  border: none;
+  border-radius: var(--rayon);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn:hover { background: #17724a; }
+.btn.contour { background: transparent; border: 2px solid var(--blanc); }
+.btn.contour:hover { background: rgba(255,255,255,.15); }
+
+/* ---------- 7. Pied de page ---------- */
+.footer {
+  background: var(--vert-fonce);
+  color: #bcd2c5;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  font-size: .95rem;
+}
+
+/* ---------- 8. Responsive (téléphone) ---------- */
+@media (max-width: 700px) {
+  .nav-liens { gap: 1rem; font-size: .9rem; }
+  .section { padding: 3rem 1.2rem; }
+}
+
+/* respecte les utilisateurs qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+  html { scroll-behavior: auto; }
+}

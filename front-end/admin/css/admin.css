@@ -1,0 +1,568 @@
+/* =====================================================================
+   admin.css : mise en forme de l'espace administrateur
+   (page de connexion et liste des demandes).
+   Les couleurs, les boutons et les messages sont dans ../shared/css/base.css
+   (chargé avant ce fichier).
+   ===================================================================== */
+
+/* ---------- 1. Réglages communs à l'administration ---------- */
+body.page-connexion,
+body.page-demandes {
+    background: var(--beige);       /* fond beige des maquettes */
+}
+
+.invisible {
+    position: absolute;             /* sort du flux de la page */
+    width: 1px;                     /* taille minuscule... */
+    height: 1px;                    /* ...invisible à l'écran */
+    overflow: hidden;               /* cache tout ce qui dépasse */
+    clip: rect(0 0 0 0);            /* découpe l'élément pour qu'il ne s'affiche pas */
+    white-space: nowrap;            /* garde le texte sur une ligne */
+}
+
+/* ====================================================================
+   PAGE DE CONNEXION
+   ==================================================================== */
+
+.connexion {
+    position: relative;             /* sert de repère à la partie verte de droite */
+    min-height: 100vh;              /* la page occupe au moins toute la hauteur de l'écran */
+    overflow: hidden;               /* cache ce qui dépasse (la forme verte) */
+}
+
+.connexion__formulaire {
+    position: relative;             /* nécessaire pour utiliser z-index */
+    z-index: 2;                     /* le formulaire passe au-dessus de la forme verte */
+    width: min(100%, 42vw);         /* largeur du bloc de gauche */
+    padding: 4vw 4.5vw;             /* espace intérieur */
+}
+
+.connexion__formulaire h1 {
+    color: var(--vert);             /* titre vert */
+    font-size: clamp(3rem, 5.4vw, 6.5rem); /* très grand titre qui s'adapte à l'écran */
+    line-height: 1.05;              /* lignes serrées */
+}
+
+.connexion__intro {
+    margin: 0.6rem 0 4vw;           /* espace au-dessus et en dessous */
+    font-size: clamp(1.1rem, 1.7vw, 2rem); /* taille de la phrase */
+}
+
+.connexion__logo-mobile {
+    display: none;                  /* caché sur ordinateur (voir la partie "téléphone" plus bas) */
+}
+
+.champ-admin {
+    margin-bottom: 2rem;            /* espace sous chaque champ */
+}
+
+.champ-admin label {
+    display: block;                 /* le label est au-dessus du champ */
+    margin: 0 0 0.5rem 1.4rem;      /* petit retrait à gauche comme dans la maquette */
+    font-size: clamp(1.2rem, 1.9vw, 2.2rem); /* taille du label */
+    font-weight: bold;              /* en gras */
+}
+
+.champ-admin input {
+    width: 100%;                    /* le champ remplit la largeur du formulaire */
+    height: clamp(3.2rem, 4.6vw, 5.4rem); /* hauteur du champ */
+    padding: 0 1.2rem;              /* espace intérieur à gauche et à droite */
+    background: var(--champ-admin); /* fond beige foncé */
+    border: 1px solid var(--gris);  /* fine bordure grise */
+    border-radius: 14px;            /* coins arrondis */
+    font-family: inherit;           /* même police que le site */
+    font-size: 1.2rem;              /* taille du texte saisi */
+    color: var(--texte);            /* couleur du texte saisi */
+}
+
+.champ-admin input:focus {
+    border-color: var(--vert);      /* bordure verte quand on écrit dans le champ */
+}
+
+.bouton--connexion {
+    display: block;                 /* le bouton prend sa propre ligne */
+    width: min(100%, 78%);          /* largeur : 78 % du formulaire */
+    height: clamp(3.2rem, 4.4vw, 5.2rem); /* hauteur du bouton */
+    margin: 3rem auto 0;            /* centré, avec de l'espace au-dessus */
+    font-size: clamp(1.2rem, 2vw, 2.3rem); /* taille du texte */
+}
+
+.bouton--connexion:disabled {
+    opacity: 0.6;                   /* bouton grisé pendant la vérification */
+    cursor: wait;                   /* curseur d'attente */
+}
+
+.connexion__retour {
+    margin-top: 2rem;               /* espace au-dessus */
+    text-align: center;             /* centré */
+    font-size: 1rem;                /* taille du texte */
+}
+
+.connexion__art {
+    position: absolute;             /* positionnée par rapport à .connexion */
+    inset: 0;                       /* occupe tout l'écran */
+    z-index: 1;                     /* derrière le formulaire */
+}
+
+.connexion__art svg {
+    width: 100%;                    /* le dessin remplit toute la zone */
+    height: 100%;                   /* idem en hauteur */
+    display: block;                 /* supprime l'espace sous le dessin */
+}
+
+/* ---------- Page d'inscription : même mise en page, en miroir ---------- */
+
+.connexion--inverse .connexion__formulaire {
+    margin-left: auto;              /* le formulaire passe à droite de l'écran */
+    width: min(100%, 46vw);         /* un peu plus large : il contient plus de champs */
+}
+
+.champ-admin__ligne {
+    display: grid;                  /* deux champs côte à côte */
+    grid-template-columns: 1fr 1fr; /* deux colonnes égales */
+    gap: 0 1.4rem;                  /* espace entre les colonnes */
+}
+
+.connexion--inverse .connexion__intro {
+    margin-bottom: 2.2vw;           /* moins d'espace sous la phrase : le formulaire est plus haut */
+}
+
+.connexion--inverse .champ-admin {
+    margin-bottom: 1.3rem;          /* champs un peu plus rapprochés */
+}
+
+.connexion--inverse .champ-admin input {
+    height: clamp(3rem, 3.8vw, 4.6rem); /* champs un peu moins hauts */
+}
+
+.connexion--inverse .bouton--connexion {
+    margin-top: 1.8rem;             /* moins d'espace au-dessus du bouton */
+}
+
+/* ====================================================================
+   PAGE DES DEMANDES
+   ==================================================================== */
+
+.admin {
+    display: grid;                  /* deux colonnes : barre latérale + contenu */
+    grid-template-columns: clamp(250px, 21vw, 420px) 1fr; /* largeur de la barre latérale */
+    min-height: 100vh;              /* hauteur d'au moins un écran */
+}
+
+/* ---------- Barre latérale ---------- */
+.menu-lateral {
+    position: sticky;               /* reste visible quand on fait défiler la page */
+    top: 1.2rem;                    /* à 1,2 rem du haut de l'écran */
+    display: flex;                  /* organise le contenu en colonne */
+    flex-direction: column;         /* éléments l'un sous l'autre */
+    gap: 1.6rem;                    /* espace entre les blocs */
+    height: calc(100vh - 2.4rem);   /* presque toute la hauteur de l'écran */
+    margin: 1.2rem 0 1.2rem 1.2rem; /* petits espaces autour */
+    padding: 1.8rem 1.6rem;         /* espace intérieur */
+    background: var(--vert);        /* fond vert */
+    border-radius: 40px;            /* grands coins arrondis */
+    color: var(--blanc);            /* texte blanc */
+}
+
+.menu-lateral__marque {
+    font-size: clamp(1.7rem, 2.4vw, 2.8rem); /* nom de l'entreprise */
+    font-weight: bold;              /* en gras */
+    line-height: 1.1;               /* lignes serrées */
+}
+
+.menu-lateral__role {
+    margin-top: 0.5rem;             /* espace au-dessus */
+    font-size: clamp(1rem, 1.35vw, 1.5rem); /* taille du texte */
+    font-style: italic;             /* en italique */
+}
+
+.menu-lateral__lien {
+    display: block;                 /* le lien occupe toute la largeur */
+    padding: 0.9rem 1rem;           /* espace intérieur */
+    border-radius: 999px;           /* forme de pilule */
+    text-align: center;             /* texte centré */
+    text-decoration: none;          /* sans soulignement */
+    font-size: clamp(1.05rem, 1.5vw, 1.6rem); /* taille du texte */
+}
+
+.menu-lateral__lien--actif {
+    background: var(--vert-menu);   /* le lien de la page affichée est un peu plus clair */
+}
+
+.menu-lateral__deconnexion {
+    margin-top: auto;               /* poussé tout en bas de la barre */
+    padding: 0.7rem 1rem;           /* espace intérieur */
+    background: transparent;        /* pas de fond */
+    border: 1px solid var(--blanc); /* contour blanc */
+    border-radius: 999px;           /* forme de pilule */
+    color: var(--blanc);            /* texte blanc */
+    font-family: inherit;           /* même police que le site */
+    font-size: clamp(1.05rem, 1.55vw, 1.7rem); /* taille du texte */
+    cursor: pointer;                /* curseur en main */
+}
+
+.menu-lateral__deconnexion:hover {
+    background: rgba(255, 255, 255, 0.15); /* léger fond clair au survol */
+}
+
+/* ---------- Contenu principal ---------- */
+.contenu {
+    display: flex;                  /* organise le contenu en colonne */
+    flex-direction: column;         /* blocs l'un sous l'autre */
+    min-width: 0;                   /* évite de dépasser l'écran avec le tableau */
+    padding: 1.2rem 2.4vw 1.2rem 2.8vw; /* espace intérieur */
+}
+
+.contenu__entete {
+    display: flex;                  /* titre à gauche, recherche à droite */
+    align-items: center;            /* centrés verticalement */
+    justify-content: space-between; /* écartés aux extrémités */
+    flex-wrap: wrap;                /* passent à la ligne si l'écran est étroit */
+    gap: 1rem;                      /* espace entre les éléments */
+    margin-bottom: 1.2rem;          /* espace en dessous */
+}
+
+.contenu__entete h1 {
+    font-size: clamp(2.2rem, 4.8vw, 5.2rem); /* grand titre */
+    line-height: 1.1;               /* lignes serrées */
+}
+
+.recherche {
+    width: clamp(220px, 23vw, 450px); /* largeur du champ de recherche */
+    height: clamp(2.8rem, 3.6vw, 4rem); /* hauteur du champ */
+    padding: 0 1.4rem;              /* espace intérieur */
+    background: var(--blanc);       /* fond blanc */
+    border: 1px solid var(--gris);  /* fine bordure grise */
+    border-radius: 999px;           /* forme de pilule */
+    font-family: inherit;           /* même police que le site */
+    font-size: clamp(1.05rem, 1.6vw, 1.8rem); /* taille du texte */
+    font-weight: bold;              /* en gras */
+}
+
+.recherche::placeholder {
+    color: var(--gris);             /* texte d'exemple en gris */
+}
+
+/* ---------- Compteurs ---------- */
+.compteurs {
+    display: grid;                  /* trois cartes côte à côte */
+    grid-template-columns: repeat(3, 1fr); /* trois colonnes égales */
+    gap: clamp(1rem, 3.8vw, 4.2rem); /* espace entre les cartes */
+    margin-bottom: 1.6rem;          /* espace en dessous */
+}
+
+.compteur {
+    padding: clamp(0.8rem, 1.6vw, 1.8rem) clamp(1rem, 1.5vw, 1.8rem); /* espace intérieur */
+    background: var(--blanc);       /* carte blanche */
+    border: 1px solid var(--gris);  /* fine bordure grise */
+    border-radius: clamp(26px, 2.4vw, 46px); /* grands coins arrondis */
+}
+
+.compteur strong {
+    display: block;                 /* le nombre sur sa propre ligne */
+    font-size: clamp(1.8rem, 2.7vw, 3.2rem); /* grand nombre */
+    line-height: 1.1;               /* lignes serrées */
+}
+
+.compteur span {
+    display: block;                 /* le texte sur sa propre ligne */
+    font-size: clamp(1.15rem, 2.2vw, 2.5rem); /* grand texte en gras */
+    font-weight: bold;              /* en gras */
+    line-height: 1.2;               /* lignes serrées */
+}
+
+/* ---------- Tableau des demandes ---------- */
+.liste {
+    background: var(--blanc);       /* carte blanche */
+    border: 1px solid var(--gris);  /* fine bordure grise */
+    border-radius: clamp(26px, 2.4vw, 46px); /* grands coins arrondis */
+    padding: 0.6rem clamp(0.8rem, 1.6vw, 1.8rem) 1rem; /* espace intérieur */
+}
+
+.liste__defilement {
+    overflow-x: auto;               /* défilement horizontal du tableau sur petit écran */
+}
+
+.liste table {
+    width: 100%;                    /* le tableau remplit la carte */
+    min-width: 640px;               /* largeur minimale avant le défilement horizontal */
+    border-collapse: separate;      /* permet d'espacer et d'arrondir les lignes */
+    border-spacing: 0 4px;          /* petit espace vertical entre les lignes */
+}
+
+.liste th {
+    padding: 1rem 0.8rem;           /* espace intérieur */
+    border-bottom: 1px solid var(--gris); /* trait sous les titres de colonnes */
+    color: var(--gris);             /* titres en gris */
+    font-size: clamp(1.1rem, 1.9vw, 2.1rem); /* taille des titres */
+    text-align: left;               /* alignés à gauche */
+}
+
+.liste td {
+    padding: 0.7rem 0.8rem;         /* espace intérieur des cellules */
+    vertical-align: middle;         /* contenu centré verticalement */
+    border-top: 1px solid transparent;    /* bordure invisible (visible au survol) */
+    border-bottom: 1px solid transparent; /* idem */
+}
+
+.col-case {
+    width: 3.4rem;                  /* colonne étroite pour la case à cocher */
+}
+
+.liste input[type="checkbox"] {
+    width: 1.7rem;                  /* case plus grande */
+    height: 1.7rem;                 /* idem */
+    accent-color: var(--vert);      /* case cochée en vert */
+    cursor: pointer;                /* curseur en main */
+}
+
+.ligne {
+    cursor: pointer;                /* toute la ligne est cliquable (elle déplie les détails) */
+}
+
+.ligne__nom {
+    display: block;                 /* le nom sur sa propre ligne */
+    font-size: clamp(1.05rem, 1.6vw, 1.8rem); /* taille du nom */
+    font-weight: bold;              /* en gras */
+    line-height: 1.2;               /* lignes serrées */
+}
+
+.ligne__service {
+    display: block;                 /* le service sous le nom */
+    font-size: clamp(1rem, 1.5vw, 1.7rem); /* taille du texte */
+    font-style: italic;             /* en italique */
+    line-height: 1.2;               /* lignes serrées */
+}
+
+.ligne__texte {
+    font-size: clamp(1rem, 1.5vw, 1.7rem); /* taille du numéro et de la date */
+    font-style: italic;             /* en italique */
+    white-space: nowrap;            /* pas de retour à la ligne dans un numéro */
+}
+
+/* Survol et sélection : un contour arrondi entoure toute la ligne (comme dans la maquette). */
+.ligne:hover td,
+.ligne--choisie td {
+    border-top-color: var(--gris);    /* trait au-dessus de la ligne */
+    border-bottom-color: var(--gris); /* trait en dessous de la ligne */
+}
+
+.ligne:hover td:first-child,
+.ligne--choisie td:first-child {
+    border-left: 1px solid var(--gris);  /* trait à gauche */
+    border-radius: 18px 0 0 18px;        /* coins arrondis à gauche */
+}
+
+.ligne:hover td:last-child,
+.ligne--choisie td:last-child {
+    border-right: 1px solid var(--gris); /* trait à droite */
+    border-radius: 0 18px 18px 0;        /* coins arrondis à droite */
+}
+
+/* Liste déroulante du statut. */
+.statut {
+    appearance: none;               /* retire l'apparence par défaut du navigateur */
+    -webkit-appearance: none;       /* idem pour Safari et Chrome */
+    min-width: 7.8rem;              /* largeur minimale */
+    padding: 0.35rem 1.9rem 0.35rem 0.9rem; /* espace intérieur (la place à droite est pour la flèche) */
+    background: var(--blanc) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5z' fill='black'/></svg>") no-repeat right 0.7rem center; /* petite flèche noire */
+    border: 1px solid var(--texte); /* bordure noire fine */
+    border-radius: 10px;            /* coins arrondis */
+    font-family: inherit;           /* même police que le site */
+    font-size: 1rem;                /* taille du texte */
+    font-weight: bold;              /* en gras */
+    cursor: pointer;                /* curseur en main */
+}
+
+.statut--nouvelle {
+    background-color: #d9f0d6;      /* "Nouvelle" : fond vert très clair */
+}
+
+.statut--traitee {
+    background-color: #ececec;      /* "Traitée" : fond gris clair */
+}
+
+/* Ligne de détails (e-mail et message) qui s'ouvre sous une demande. */
+.details td {
+    padding: 0.2rem 0.8rem 1rem 4.6rem; /* retrait pour s'aligner sous le nom */
+    font-size: 1rem;                /* taille du texte */
+    border: 0;                      /* pas de bordure */
+}
+
+.details p {
+    max-width: 60em;                /* limite la largeur du texte */
+    margin-bottom: 0.3rem;          /* espace entre les lignes */
+}
+
+.liste__vide {
+    padding: 2rem;                  /* espace intérieur */
+    text-align: center;             /* centré */
+}
+
+/* ---------- Message d'information ---------- */
+.notice {
+    margin: 0.9rem 0 0;             /* espace au-dessus */
+    padding: 0.8rem 1.2rem;         /* espace intérieur */
+    background: #fff4d6;            /* fond jaune pâle */
+    border: 1px solid #d9b44a;      /* bordure dorée */
+    border-radius: 14px;            /* coins arrondis */
+}
+
+.notice--succes {
+    background: #d9f0d6;            /* fond vert clair */
+    border-color: var(--vert);      /* bordure verte */
+}
+
+/* ---------- Barre noire du bas ---------- */
+.barre {
+    position: sticky;               /* reste visible en bas de l'écran */
+    bottom: 1.2rem;                 /* à 1,2 rem du bas */
+    display: flex;                  /* texte à gauche, boutons à droite */
+    align-items: center;            /* centrés verticalement */
+    justify-content: space-between; /* écartés aux extrémités */
+    flex-wrap: wrap;                /* passent à la ligne si besoin */
+    gap: 0.8rem;                    /* espace entre les éléments */
+    margin-top: 1.2rem;             /* espace au-dessus */
+    padding: 0.7rem 0.8rem 0.7rem 2rem; /* espace intérieur */
+    background: var(--texte);       /* fond noir */
+    border-radius: 999px;           /* forme de pilule */
+    color: var(--blanc);            /* texte blanc */
+    font-size: clamp(1.1rem, 1.7vw, 1.9rem); /* taille du texte */
+}
+
+.barre__actions {
+    display: flex;                  /* boutons côte à côte */
+    gap: 0.8rem;                    /* espace entre les boutons */
+}
+
+.barre__bouton {
+    padding: 0.4rem 1.4rem;         /* espace intérieur */
+    border: 1px solid var(--blanc); /* contour blanc */
+    border-radius: 999px;           /* forme de pilule */
+    font-family: inherit;           /* même police que le site */
+    font-size: clamp(1rem, 1.5vw, 1.7rem); /* taille du texte */
+    cursor: pointer;                /* curseur en main */
+}
+
+.barre__bouton--contour {
+    background: transparent;        /* pas de fond */
+    color: var(--blanc);            /* texte blanc */
+}
+
+.barre__bouton--plein {
+    background: var(--blanc);       /* fond blanc */
+    color: var(--texte);            /* texte noir */
+    font-weight: bold;              /* en gras */
+}
+
+/* ---------- Fenêtre de confirmation ---------- */
+.dialogue {
+    width: min(92vw, 460px);        /* largeur de la fenêtre */
+    padding: 1.6rem;                /* espace intérieur */
+    border: 0;                      /* pas de bordure */
+    border-radius: 28px;            /* coins arrondis */
+}
+
+.dialogue::backdrop {
+    background: rgba(0, 0, 0, 0.5); /* fond assombri derrière la fenêtre */
+}
+
+.dialogue h2 {
+    margin-bottom: 0.6rem;          /* espace sous le titre */
+    font-size: 1.6rem;              /* taille du titre */
+}
+
+.dialogue__actions {
+    display: flex;                  /* boutons côte à côte */
+    justify-content: flex-end;      /* alignés à droite */
+    gap: 0.8rem;                    /* espace entre les boutons */
+    margin-top: 1.4rem;             /* espace au-dessus */
+}
+
+.dialogue__annuler {
+    border-color: var(--texte);     /* contour noir pour le bouton Annuler */
+}
+
+/* ====================================================================
+   TABLETTES ET TÉLÉPHONES
+   ==================================================================== */
+@media (max-width: 900px) {
+
+    /* --- Connexion : on cache la partie verte et on affiche un petit logo --- */
+    .connexion__art {
+        display: none;                  /* la forme verte disparaît */
+    }
+
+    .connexion__formulaire {
+        width: 100%;                    /* le formulaire prend toute la largeur */
+        padding: 2rem 1.4rem;           /* espace intérieur */
+    }
+
+    .connexion__intro {
+        margin-bottom: 1.4rem;          /* moins d'espace sous la phrase */
+    }
+
+    .connexion__logo-mobile {
+        display: flex;                  /* le logo apparaît */
+        align-items: center;            /* centré verticalement */
+        gap: 1rem;                      /* espace entre le logo et le nom */
+        margin-bottom: 1.6rem;          /* espace en dessous */
+    }
+
+    .connexion__logo-mobile img {
+        width: 72px;                    /* taille du logo */
+        height: 72px;                   /* idem */
+    }
+
+    .connexion__logo-mobile span {
+        font-size: 1.8rem;              /* nom de l'entreprise */
+        font-weight: bold;              /* en gras */
+        color: var(--vert);             /* vert */
+    }
+
+    .bouton--connexion {
+        width: 100%;                    /* bouton sur toute la largeur */
+    }
+
+    .connexion--inverse .connexion__formulaire {
+        margin-left: 0;                 /* plus de décalage à droite */
+        width: 100%;                    /* le formulaire prend toute la largeur */
+    }
+
+    .champ-admin__ligne {
+        grid-template-columns: 1fr;     /* champs l'un sous l'autre sur téléphone */
+    }
+
+    /* --- Demandes : la barre latérale devient une barre du haut --- */
+    .admin {
+        grid-template-columns: 1fr;     /* une seule colonne */
+    }
+
+    .menu-lateral {
+        position: static;               /* n'est plus collée à l'écran */
+        height: auto;                   /* hauteur selon le contenu */
+        flex-direction: row;            /* éléments côte à côte */
+        flex-wrap: wrap;                /* à la ligne si besoin */
+        align-items: center;            /* centrés verticalement */
+        margin: 0.8rem 0.8rem 0;        /* petits espaces autour */
+        padding: 1rem 1.2rem;           /* espace intérieur */
+        border-radius: 28px;            /* coins arrondis */
+    }
+
+    .menu-lateral__role {
+        display: none;                  /* on cache le sous-titre pour gagner de la place */
+    }
+
+    .menu-lateral__deconnexion {
+        margin-top: 0;                  /* plus besoin de pousser vers le bas */
+        margin-left: auto;              /* poussé à droite */
+    }
+
+    .contenu {
+        padding: 1rem 0.8rem;           /* espace intérieur réduit */
+    }
+
+    .compteurs {
+        grid-template-columns: 1fr;     /* compteurs l'un sous l'autre */
+    }
+}
