@@ -1,3 +1,4 @@
+<php>
 <!DOCTYPE html>
 <!-- Déclare un document HTML5 -->
 <html lang="fr">
@@ -41,10 +42,10 @@
 
         <!-- Formulaire de connexion ; "novalidate" laisse notre JavaScript faire les vérifications -->
         <form id="formulaire-connexion" novalidate>
-            <!-- Champ Matricule -->
+            <!-- Champ nom -->
             <div class="champ-admin">
-                <label for="matricule">Matricule</label>
-                <input type="text" id="matricule" name="matricule" autocomplete="username" required>
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" autocomplete="username" required>
             </div>
             <!-- Champ Mot de passe -->
             <div class="champ-admin">
@@ -57,7 +58,6 @@
 
         <!-- Liens : créer un compte, revenir au site public -->
         <p class="connexion__retour">Pas encore de compte ? <a href="inscription.php">Créer un compte</a></p>
-        <p class="connexion__retour"><a href="../client/index.php">Retour au site</a></p>
     </section>
 
     <!-- ===== Partie droite : la forme verte, le nom et le logo (dessinés en SVG) ===== -->
@@ -81,3 +81,5 @@
 <script src="js/connexion.js" defer></script>
 </body>
 </html>
+
+</php>

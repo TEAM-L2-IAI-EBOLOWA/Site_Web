@@ -40,12 +40,12 @@ document.addEventListener('DOMContentLoaded', function () {
         messageErreur.hidden = true;
 
         // On lit ce que la personne a écrit.
-        var matricule = formulaire.elements['matricule'].value;
+        var nom = formulaire.elements['nom'].value;
         var motDePasse = formulaire.elements['mot-de-passe'].value;
 
         // Si un des deux champs est vide, on le dit et on s'arrête.
-        if (matricule.trim() === '' || motDePasse === '') {
-            afficherErreur('Entrez votre matricule et votre mot de passe.');
+        if (nom.trim() === '' || motDePasse === '') {
+            afficherErreur('Entrez votre nom et votre mot de passe.');
             return;
         }
 
@@ -53,14 +53,14 @@ document.addEventListener('DOMContentLoaded', function () {
         bouton.disabled = true;
 
         // On demande à l'Api de vérifier (simulation aujourd'hui, vrai backend demain).
-        Api.connecterAdmin(matricule, motDePasse).then(function (resultat) {
+        Api.connecterAdmin(nom, motDePasse).then(function (resultat) {
             // Si les informations sont correctes...
             if (resultat.ok) {
                 // ... on ouvre la liste des demandes.
                 window.location.href = 'demandes.php';
             } else {
-                // Sinon on affiche une erreur (sans dire si c'est le matricule ou le mot de passe qui est faux).
-                afficherErreur('Matricule ou mot de passe incorrect.');
+                // Sinon on affiche une erreur (sans dire si c'est le nom ou le mot de passe qui est faux).
+                afficherErreur('nom ou mot de passe incorrect.');
                 // On réactive le bouton pour réessayer.
                 bouton.disabled = false;
             }

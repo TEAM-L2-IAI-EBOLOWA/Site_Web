@@ -1,3 +1,5 @@
+<php>
+
 <!DOCTYPE html>
 <!-- Déclare un document HTML5 -->
 <html lang="fr">
@@ -107,3 +109,5 @@
 <script src="js/demandes.js" defer></script>
 </body>
 </html>
+
+</php>

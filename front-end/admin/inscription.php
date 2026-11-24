@@ -1,3 +1,5 @@
+<php>
+
 <!DOCTYPE html>
 <!-- Déclare un document HTML5 -->
 <html lang="fr">
@@ -53,25 +55,26 @@
 
         <!-- Formulaire d'inscription ; "novalidate" laisse notre JavaScript faire les vérifications -->
         <form id="formulaire-inscription" novalidate>
-            <!-- Première ligne : nom et matricule côte à côte -->
-            <div class="champ-admin__ligne">
+            <!-- Première ligne : nom -->
+            
                 <div class="champ-admin">
                     <label for="nom">Nom complet</label>
                     <input type="text" id="nom" name="nom" maxlength="100" autocomplete="name" required>
                 </div>
                
-            </div>
-            <!-- Deuxième ligne : mot de passe et confirmation côte à côte -->
-            <div class="champ-admin__ligne">
+            <!-- Deuxième ligne : mot de passe -->
+            
                 <div class="champ-admin">
                     <label for="mot-de-passe">Mot de passe</label>
                     <input type="password" id="mot-de-passe" name="mot-de-passe" autocomplete="new-password" required>
                 </div>
+
+                <!-- Troisième ligne : confirmation -->
+            
                 <div class="champ-admin">
                     <label for="confirmation">Confirmer</label>
                     <input type="password" id="confirmation" name="confirmation" autocomplete="new-password" required>
                 </div>
-            </div>
            
             <!-- Bouton d'envoi -->
             <button class="bouton bouton--vert bouton--connexion" type="submit" id="bouton-inscription">Créer mon compte</button>
@@ -79,7 +82,6 @@
 
         <!-- Liens : retour à la connexion, retour au site -->
         <p class="connexion__retour">Déjà un compte ? <a href="connexion.php">Se connecter</a></p>
-        <p class="connexion__retour"><a href="../client/index.php">Retour au site</a></p>
     </section>
 </main>
 
@@ -89,3 +91,5 @@
 <script src="js/inscription.js" defer></script>
 </body>
 </html>
+
+</php>
