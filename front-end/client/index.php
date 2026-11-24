@@ -198,22 +198,22 @@
     <div class="equipe__grille">
         <article class="membre">
             <img src="../shared/images/equipe-1.jpg" alt="Photo de MBOUALE Ntede" loading="lazy">
-            <h3>MBOUALE Ntede</h3>
+            <h3>Mme MBOUALE Jessica</h3>
             <p>Directrice et cheffe de projet</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-2.jpg" alt="Photo de BITEGE Kite" loading="lazy">
-            <h3>BITEGE Kitte</h3>
+            <h3>M BITEGE Kitte</h3>
             <p>Développeur web</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-3.jpg" alt="Photo de NDO'O Marceline" loading="lazy">
-            <h3>NDO'O Marcelinne</h3>
+            <h3>Mme NDO'O Marcelinne</h3>
             <p>Support client</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-4.jpg" alt="Photo de BILOUNGA Claudia" loading="lazy">
-            <h3>BILOUNGA Claudia</h3>
+            <h3>Mme BILOUNGA Claudia</h3>
             <p>Administrateur</p>
         </article>
         <article class="membre">
