@@ -203,12 +203,12 @@
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-2.jpg" alt="Photo de BITEGE Kite" loading="lazy">
-            <h3>BITEGE Kite</h3>
+            <h3>BITEGE Kitte</h3>
             <p>Développeur web</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-3.jpg" alt="Photo de NDO'O Marceline" loading="lazy">
-            <h3>NDO'O Marceline</h3>
+            <h3>NDO'O Marcelinne</h3>
             <p>Support client</p>
         </article>
         <article class="membre">
