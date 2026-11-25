@@ -32,7 +32,7 @@ DROP TABLE IF EXISTS `ADMINISTRATEURS`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ADMINISTRATEURS` (
   `Id` int NOT NULL AUTO_INCREMENT,
-  `Nom` varchar(50) NOT NULL,
+  `Nom` varchar(100) NOT NULL,
   `Mot_de_passe` varchar(100) NOT NULL,
   `Cree_le` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`Id`)
@@ -58,12 +58,12 @@ DROP TABLE IF EXISTS `DEMANDES`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `DEMANDES` (
   `Id` int NOT NULL AUTO_INCREMENT,
-  `Nom` varchar(50) NOT NULL,
+  `Nom` varchar(100) NOT NULL,
   `Numero` int NOT NULL,
-  `Email` varchar(30) DEFAULT NULL,
+  `Email` varchar(100) DEFAULT NULL,
   `Service_id` int NOT NULL,
   `Message` text,
-  `statut` enum('A traiter','en cours','Termine') NOT NULL DEFAULT 'A traiter',
+  `statut` enum('nouvelle','a_traiter','traite') NOT NULL DEFAULT 'nouvelle',
   `Date` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`Id`),
   KEY `Service_id` (`Service_id`),
