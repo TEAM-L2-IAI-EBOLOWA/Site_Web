@@ -33,7 +33,7 @@
     <!-- Barre de navigation en forme de pilule blanche -->
     <nav class="menu" aria-label="Navigation principale">
         <!-- Nom de l'entreprise : clic = retour en haut -->
-        <a class="menu__logo" href="#accueil">Sands Tech</a>
+        <a class="menu__logo" href="#accueil"><img src="../shared/images/logo-st.png" alt="Logo" width="25" heigth="25"> Sands Tech</a>
         <!-- Bouton "burger" (3 traits) visible seulement sur téléphone -->
         <button class="menu__burger" type="button" aria-expanded="false" aria-controls="liens-menu" aria-label="Ouvrir le menu">
             <span></span><span></span><span></span>
