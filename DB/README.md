@@ -26,4 +26,6 @@ Cette base de donnée comporte trois (3)tables qui sont :
     Cette table comporte trois(3) champs qui sont :
             -service_id: identifie les serices des clients de maniere unique;
             -titre: titre du service;
-            -description: le client decrit de maniere detaillé le service dont il a besion ;
+            -description: le client decrit de maniere detaillé le service dont il a besion ;  
+
+le projet est encore en cours
