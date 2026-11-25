@@ -9,7 +9,8 @@ SiteVitrine_0126/
 │   ├── admin/        Connexion + liste des demandes (HTML, CSS, JS)
 │   └── shared/       Éléments communs : base.css, api.js, images
 ├── backend/          À FAIRE (vide pour le moment)
-└── DB/               À FAIRE (vide pour le moment)
+└── DB/    
+       ├── BD_SiteVitrine   À FAIRE (vide pour le moment)
 ```
 
 ## Ouvrir le front-end
