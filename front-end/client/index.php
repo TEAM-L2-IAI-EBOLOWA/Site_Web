@@ -12,9 +12,12 @@
     <!-- Adapte la page à la largeur des téléphones -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Favicon PNG ou SVG -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/front-end/shared/images/logo-st.png" />
+  <!--<link rel="icon" type="image/svg+xml" href="/favicon.svg" />-->
 
     <!-- Titre affiché dans l'onglet du navigateur -->
-    <title>Sands Tech – Services numériques et informatiques</title>
+    <title> Sands Tech – Services numériques et informatiques</title>
 
     <!-- Description montrée par Google sous le titre -->
     <meta name="description" content="Création de sites web, maintenance, conseil et installation de systèmes d'exploitation.">
@@ -33,7 +36,8 @@
     <!-- Barre de navigation en forme de pilule blanche -->
     <nav class="menu" aria-label="Navigation principale">
         <!-- Nom de l'entreprise : clic = retour en haut -->
-        <a class="menu__logo" href="#accueil"><img src="../shared/images/logo-st.png" alt="Logo" width="25" heigth="25"> Sands Tech</a>
+        <div class="fusion"> <img src="../shared/images/logo-st.png" alt="Logo" width="30" heigth="30">
+        <a class="menu__logo" href="#accueil">Sands Tech</a></div>
         <!-- Bouton "burger" (3 traits) visible seulement sur téléphone -->
         <button class="menu__burger" type="button" aria-expanded="false" aria-controls="liens-menu" aria-label="Ouvrir le menu">
             <span></span><span></span><span></span>
@@ -162,7 +166,7 @@
 
     <!-- Service 4 : trois bannières empilées ("service__media--pile") et carte blanche à droite -->
     <article class="service service--inverse">
-        <div class="service__carte service__carte--blanc">
+        <div class="service__carte service__carte_os service__carte--blanc">
             <h3>INSTALLATION DES SYSTEMES D'EXPLOITATION</h3>
             <p>Nous installons vos différents systèmes d'exploitation.</p>
         </div>
@@ -198,22 +202,22 @@
     <div class="equipe__grille">
         <article class="membre">
             <img src="../shared/images/equipe-1.jpg" alt="Photo de MBOUALE Ntede" loading="lazy">
-            <h3>MBOUALE Ntede</h3>
+            <h3>Mme MBOUALE Jessica</h3>
             <p>Directrice et cheffe de projet</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-2.jpg" alt="Photo de BITEGE Kite" loading="lazy">
-            <h3>BITEGE Kite</h3>
+            <h3>M BITEGE Kitte</h3>
             <p>Développeur web</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-3.jpg" alt="Photo de NDO'O Marceline" loading="lazy">
-            <h3>NDO'O Marceline</h3>
+            <h3>Mme NDO'O Marcelinne</h3>
             <p>Support client</p>
         </article>
         <article class="membre">
             <img src="../shared/images/equipe-4.jpg" alt="Photo de BILOUNGA Claudia" loading="lazy">
-            <h3>BILOUNGA Claudia</h3>
+            <h3>Mme BILOUNGA Claudia</h3>
             <p>Administrateur</p>
         </article>
         <article class="membre">
@@ -353,6 +357,8 @@
             </div>
         </div>
     </div>
+
+</footer>
    
 <!-- Simulation du backend (à remplacer plus tard par de vrais appels au serveur) -->
 <script src="../shared/js/api.js"></script>

@@ -43,8 +43,16 @@ footer[id] {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); /* ombre douce */
 }
 
+/*Alignement du logo dans la navbar*/
+.fusion{
+    align-items: center;
+    align-items: start;
+    display: flex;
+    gap: 0.2rem;
+}
+
 .menu__logo {
-    font-size: 1.25rem;           /* logo un peu plus grand */
+    font-size: 1.5rem;           /* logo un peu plus grand */
     font-weight: bold;            /* en gras */
     text-decoration: none;        /* sans soulignement */
 }
@@ -265,6 +273,13 @@ footer[id] {
 .service__carte--vert {
     background: var(--vert);      /* carte verte */
     color: var(--blanc);          /* texte blanc */
+}
+
+/*Ajustement de la carte des OS*/
+
+.service__carte_os{
+    height: 350px;
+    align-items: center;
 }
 
 .service__carte--blanc {
@@ -551,8 +566,8 @@ footer[id] {
 }
 
 .pied__logos img {
-    width: 42px;                  /* taille des logos partenaires */
-    height: 42px;                 /* idem */
+    width: 55px;                  /* taille des logos partenaires */
+    height: 55px;                 /* idem */
     object-fit: cover;            /* logos recadrés sans déformation */
     border-radius: 50%;           /* logos ronds */
 }
@@ -576,7 +591,7 @@ footer[id] {
     opacity: 0.7;                 /* un peu transparent : lien discret */
 }
 
-/* ---------- 11. Tablettes et téléphones ---------- */
+/* =========== 11. TABLETTE ET TELEPHONE ===============*/
 @media (max-width: 960px) {
     .equipe__grille {
         grid-template-columns: repeat(2, 1fr); /* 2 colonnes au lieu de 4 */
@@ -615,6 +630,12 @@ footer[id] {
 @media (max-width: 720px) {
     .menu__burger {
         display: block;                        /* affiche le bouton burger */
+    }
+    /*Ajustement de la carte des OS*/
+
+    .service__carte_os{
+        box-sizing: border-box;
+        height: 200px;
     }
 
     .menu__liens {
