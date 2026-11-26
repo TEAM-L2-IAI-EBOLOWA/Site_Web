@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Favicon PNG ou SVG -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/front-end/shared/images/logo-st.png" />
+  <link rel="icon" href="../shared/images/logo-st.png" />
   <!--<link rel="icon" type="image/svg+xml" href="/favicon.svg" />-->
 
     <!-- Titre affiché dans l'onglet du navigateur -->
