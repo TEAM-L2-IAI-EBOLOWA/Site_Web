@@ -128,28 +128,28 @@ footer[id] {
 .diapo:nth-child(1) {
   background: 
    
-    url("../../shared/images/slide1.png") center / cover no-repeat;
+    url("../shared/images/slide1.png") center / cover no-repeat;
 }
 
 /* Diapositive 2 */
 .diapo:nth-child(2) {
   background: 
     linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35)),
-    url("../../shared/images/slide2.png") center / cover no-repeat;
+    url("../shared/images/slide2.png") center / cover no-repeat;
 }
 
 /* Diapositive 3 */
 .diapo:nth-child(3) {
   background: 
     linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35)),
-    url("../../shared/images/slide3.png") center / cover no-repeat;
+    url("../shared/images/slide3.png") center / cover no-repeat;
 }
 
 
 
-/* POUR AJOUTER UNE PHOTO DERRIÈRE UNE DIAPOSITIVE : copier l'image dans ../shared/images/ puis, dans la règle
+/* POUR AJOUTER UNE PHOTO DERRIÈRE UNE DIAPOSITIVE : copier l'image dans shared/images/ puis, dans la règle
    de la diapositive, ajouter une ligne de ce type juste avant le dégradé final :
-   url("../../shared/images/ma-photo.jpg") center / cover no-repeat, */
+   url("shared/images/ma-photo.jpg") center / cover no-repeat, */
 
 .diapo--active {
     opacity: 1;                   /* la diapositive active est visible */
